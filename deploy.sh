@@ -26,6 +26,10 @@ build() {
 
   # Run the Ruby script to generate the output
   bundle exec ruby "./scaffold.rb"
+
+  # Preserve the standalone Glow application in generated output.
+  mkdir -p "$SITE_DIR/glow"
+  cp -R glow/. "$SITE_DIR/glow/"
 }
 
 setup_gh() {
